@@ -1,315 +1,114 @@
-# Procedimento para iniciar
+# Backend TypeScript - API REST
 
-Para visualizar melhor este arquivo aperte ctrl + shit + v
+Uma API REST completa construída com TypeScript, Express.js e arquitetura MVC.
 
-## Dependências para este projeto
+## Estrutura da Aplicação
 
-As seguintes versões foram utilizadas neste projeto:
+```
+src/
+├── main.ts          # Ponto de entrada principal
+├── app.ts           # Configuração do Express e middleware
+├── controllers/     # Lógica de negócio
+├── routes/          # Definição das rotas
+├── middleware/      # Autenticação, validação e logs
+├── database/        # Banco de dados em memória
+├── types/           # Definições de tipos TypeScript
+└── validators/      # Schemas de validação
+```
 
-- node@22.4.0
-- npm@10.8.1
+## Como Executar
 
-## Instalação inicial do projeto
-
-1. Inicialize o projeto de node.js executando o comando abaixo no terminal:
-
+### Desenvolvimento
 ```bash
-npm init # inicia o projeto de node
+npm run dev
 ```
 
-2. Responda os itens da forma que desejar. Ps. Você poderá alterá-lo depois.
-
-Na opção "entry point:", recomendo colocar o "src/index.ts".
-
-Será criado uma arquivo package.json na raiz do seu diretório. Exemplo do resultado:
-```json
-{
-  "name": "tsbackend",
-  "version": "0.0.1",
-  "description": "Código das aulas de typescript back do instituto Infnet",
-  "main": "src/index.ts",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "author": "Renan Torres",
-  "license": "ISC"
-}
-```
-
-4. Instale as dependências necessárias ao typescript executando o comando abaixo no terminal:
-
-```bash
-npm i typescript @types/node ts-node --save-dev 
-# instala deps do ts como deps de dev
-```
-
-5. Crie uma pasta "src" para separar o código da aplicação das configurações externar:
-
-```bash
-mkdir src  # cria o diretorio fonte
-```
-
-6. Inicie o typescript com o comando abaixo:
-
-```bash
-npx tsc --init # inicializa o typescript
-```
-
-Agora você terá um arquivo tsconfig.json na pasta raíz do seu projeto
-
-7. Para utilizar o hot reload instale o ts-node-dev
-
-```bash
-npm install --save-dev ts-node-dev
-```
-
-```json
-"scripts": {
-  "dev": "ts-node-dev src/main.ts"
-}
-```
-
-
-## Configurações
-
-### No arquivo tsconfig.json (se encontra na raíz do projeto)
-
-1. Descomente a linha '"rootDir": "./",' (remova os '//' antes da linha) ;
-
-2. Altere o  '"rootDir": "./",' para  '"rootDir": "./src",'.
-
-3. Descomente  "outDir": "./", e altere para   "outDir": "./dist",
-
-Resultado final:
-
-```json
-{
-  "compilerOptions": {
-    "target": "es2020", 
-    "module": "commonjs",   
-    "rootDir": "./src",
-    "sourceMap": true,
-    "outDir": "./dist",
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "strict": true,
-    "skipLibCheck": true 
-  }
-} 
-```
-
-### No arquivo package.json
-
-1. Dentro das chaves de scripts adicionar a linha start:
-
-```ts
-  "scripts": {
-    "start": "ts-node src/index.ts",
-    // demais scripts que desejar...
-    "build": "npx tsc"
-  },
-```
-
-### Debugger
-
-1. Rode o script de build para criar os arquivos de produção (o debugger precisa dele para rodar):
-
+### Produção
 ```bash
 npm run build
+npm start
 ```
 
-ou:
+## Endpoints Disponíveis
 
-```bash
-npx tsc
-```
+### Autenticação
+- `POST /api/auth/login` - Login de usuário
 
-2. Na pasta raíz, criar arquivo ".vscode/launch.json"
+### Produtos
+- `GET /api/produtos` - Listar produtos
+- `GET /api/produtos/:id` - Buscar produto por ID
+- `POST /api/produtos` - Criar produto (admin)
+- `PUT /api/produtos/:id` - Atualizar produto (admin)
+- `DELETE /api/produtos/:id` - Deletar produto (admin)
 
-3. Copie e cole a configuração abaixo dentro do arquivo:
+### Health Check
+- `GET /health` - Status da API
 
-```json
-{
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "type": "node",
-            "request": "launch",
-            "name": "Debug TS",
-            "skipFiles": [
-                "<node_internals>/**"
-            ],
-            "program": "${workspaceFolder}/src/index.ts",
-            "runtimeArgs": ["-r", "ts-node/register"],
-            "preLaunchTask": "tsc: build - tsconfig.json",
-            "outFiles": [
-                "${workspaceFolder}/dist/**/*.js"
-            ]
-        },
-    ]
-}
-```
+## Usuário Padrão
 
-4. Variável de ambiente
+- **Email:** admin@loja.com
+- **Senha:** admin123
 
-```bash
-node --env-file=.env index.js
-```
-```env
-NODE_OPTIONS='--title="Testing Node v20.6.0"'
-USER_NAME='Renan Torres'
-```
+## Fluxo da Aplicação
 
-5. Opcional Lint
+1. **main.ts** - Inicializa o servidor e conecta ao banco
+2. **app.ts** - Configura o Express e carrega as rotas
+3. **routes/** - Define os endpoints da API
+4. **controllers/** - Executa a lógica de negócio
+5. **middleware/** - Valida e autentica as requisições
+6. **database/** - Gerencia os dados em memória
 
-```bash
-npm install --save-dev eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin
-npx eslint --init
-```
+## Sistema de Logs
 
-(Atualizado 2025) Respostas que usei na Configuração ao usar o npx eslint --init
-```bash
-npx eslint --init
-You can also run this command directly using 'npm init @eslint/config@latest'.
+A aplicação possui um sistema de logs completo que registra:
 
-> tsbackend@1.0.0 npx
-> create-config
+### **Logs de Requisição**
+- Todas as requisições HTTP com método, URL e IP
+- Tempo de resposta de cada requisição
+- Status code das respostas
 
-@eslint/create-config: v1.10.0
+### **Logs de Autenticação**
+- Tentativas de login (sucesso e falha)
+- Geração de tokens JWT
+- Acessos não autorizados
+- Verificação de permissões
 
-√ What do you want to lint? · javascript, json, jsonc, md
-√ How would you like to use ESLint? · problems
-√ What type of modules does your project use? · esm
-√ Which framework does your project use? · none
-√ Does your project use TypeScript? · No / Yes
-√ Where does your code run? · node
-√ Which language do you want your configuration file be written in? · ts
-√ What flavor of Markdown do you want to lint? · gfm
-Jiti is required for Node.js <24.3.0 to read TypeScript configuration files.
-√ Would you like to add Jiti as a devDependency? · No / Yes
-The config that you've selected requires the following dependencies:
-```
+### **Logs de Validação**
+- Validações de entrada de dados
+- Campos obrigatórios faltando
+- Formato de dados inválidos
 
-(Atualizado 2025) Criar, ou modificar, o arquivo de configuração .eslintrc.mts: 
+### **Logs de Operações CRUD**
+- Criação, leitura, atualização e exclusão de produtos
+- Buscas e filtros aplicados
+- Erros durante operações
 
-```ts
-import js from '@eslint/js';
-import globals from 'globals';
-import tseslint from 'typescript-eslint';
-import json from '@eslint/json';
-import markdown from '@eslint/markdown';
-import { defineConfig } from 'eslint/config';
+### **Logs de Sistema**
+- Inicialização e encerramento do servidor
+- Erros não tratados
+- Sinais de sistema (SIGTERM, SIGINT)
 
-const tsConfig = tseslint.config(
-  ...tseslint.configs.recommended,
-  {
-    languageOptions: {
-      globals: globals.node,
-    },
-    rules: {
-      'no-unused-vars': 'off',
-      '@typescript-eslint/no-unused-vars': 'warn',
-      'quotes': ['error', 'single'], // força aspas simples
-      'semi': ['error', 'always'],   // força ponto e vírgula
-    },
-  }
-);
+### **Níveis de Log**
+- **INFO**: Operações normais e bem-sucedidas
+- **WARN**: Avisos e validações falhadas
+- **ERROR**: Erros e exceções
+- **DEBUG**: Informações detalhadas para desenvolvimento
 
-export default defineConfig([
-  { files: ['**/*.{js,mjs,cjs,ts,mts,cts}'], plugins: { js }, extends: ['js/recommended'], languageOptions: { globals: globals.node } },
-  tsConfig,
-  { files: ['**/*.json'], plugins: { json }, language: 'json/json', extends: ['json/recommended'] },
-  { files: ['**/*.jsonc'], plugins: { json }, language: 'json/jsonc', extends: ['json/recommended'] },
-  { files: ['**/*.md'], plugins: { markdown }, language: 'markdown/gfm', extends: ['markdown/recommended'] },
-]);
-```
+## Tecnologias
 
-versão sem erro de tipo
-```ts
-import js from '@eslint/js';
-import globals from 'globals';
-import tseslint from 'typescript-eslint';
-import json from '@eslint/json';
-import markdown from '@eslint/markdown';
-import type { FlatConfig } from '@typescript-eslint/utils/ts-eslint';
+- **TypeScript** - Linguagem principal
+- **Express.js** - Framework web
+- **JWT** - Autenticação
+- **bcryptjs** - Hash de senhas
+- **Joi** - Validação de dados
+- **Helmet** - Segurança
+- **CORS** - Cross-origin requests
+- **Rate Limiting** - Proteção contra spam
 
-const tsConfig: FlatConfig.Config[] = [
-  ...tseslint.configs.recommended,
-  {
-    files: ['**/*.{ts,mts,cts}'],
-    languageOptions: {
-      globals: globals.node,
-    },
-    rules: {
-      'no-unused-vars': 'off',
-      '@typescript-eslint/no-unused-vars': 'warn',
-      'quotes': ['error', 'single'],
-      'semi': ['error', 'always'],
-    },
-  }
-];
+## Notas
 
-export default [
-  {
-    files: ['**/*.{js,mjs,cjs}'],
-    ...js.configs.recommended,
-    languageOptions: {
-      globals: globals.node,
-    },
-  },
-  ...tsConfig,
-  {
-    files: ['**/*.json'],
-    language: 'json/json',
-    ...json.configs.recommended,
-    plugins: { json },
-  },
-  {
-    files: ['**/*.jsonc'],
-    language: 'json/jsonc',
-    ...json.configs.recommended,
-    plugins: { json },
-  },
-  {
-    files: ['**/*.md'],
-    plugins: { markdown },
-    language: 'markdown/gfm',
-    ...markdown.configs.recommended,
-  },
-];
-```
-
-Adiciona um script para o lint no package.json:
-```json
-{
-    "scripts": {
-        //... demais scripts...
-        "lint": "eslint ./src/**/*.ts --fix"
-    }
-}
-```
-
-Adicionar o eslint no settings.json do vscode (Aperte 'ctrl + alt + p' e busque por settings.json e escolha a opção default ) 
-
-```json
-{
-    "workbench.iconTheme": "vscode-icons",
-    // Configurações do ESLint
-    "eslint.validate": [
-        "javascript",
-        "typescript"
-    ],
-    // Actions no save
-    "editor.codeActionsOnSave": {
-        "source.fixAll.eslint": "explicit"
-    },
-    // Configurações gerais do editor
-    "editor.formatOnSave": true,
-}
-```
-
-
-
+- Banco de dados em memória (reinicia a cada execução)
+- Todas as rotas de produtos requerem autenticação
+- Rotas de criação/edição/exclusão requerem permissão de admin
+- Validação automática de entrada em todas as rotas
+- Sistema de logs completo para monitoramento e debug
